@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUMESH Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #e0e0e0;
+            background-color: #0a0a0a;
+            overflow-x: hidden;
+        }
+        
+        /* --- Animated Square Background --- */
+        #background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .square {
+            position: absolute;
+            background-color: rgba(128, 128, 128, 0.05);
+            border: 1px solid rgba(128, 128, 128, 0.1);
+            animation: move 20s linear infinite;
+            bottom: -150px;
+        }
+
+        @keyframes move {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-120vh) rotate(600deg);
+            }
+        }
+        
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4a00e0;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8e2de2;
+        }
+        
+        /* --- Animation Classes --- */
+        .reveal {
+            position: relative;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: 1s all ease;
+        }
+
+        .reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* --- Glassmorphism Effect --- */
+        .glass-card {
+            background: rgba(16, 16, 16, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem; /* Increased border radius */
+        }
+        
+        /* --- Gradient Text --- */
+        .gradient-text {
+            background: linear-gradient(to right, #8e2de2, #4a00e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* --- Button Hover Effect --- */
+        .btn-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-hover:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #8e2de2;
+            border-radius: 0.75rem;
+            z-index: -2;
+        }
+        .btn-hover:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background-color: #4a00e0;
+            transition: all 0.3s ease;
+            border-radius: 0.75rem;
+            z-index: -1;
+        }
+        .btn-hover:hover {
+            color: #fff;
+        }
+        .btn-hover:hover:before {
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Animated Square Background -->
+    <div id="background-container"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-4">
+        <div class="container mx-auto">
+            <nav class="glass-card p-4 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold gradient-text">Ts</a>
+                <div class="hidden md:flex space-x-6 text-lg">
+                    <a href="#about" class="hover:text-purple-400 transition duration-300">About</a>
+                    <a href="#skills" class="hover:text-purple-400 transition duration-300">Portfolio</a>
+                    <a href="#projects" class="hover:text-purple-400 transition duration-300">Projects</a>
+                    <a href="#contact" class="hover:text-purple-400 transition duration-300">Contact</a>
+                </div>
+                 <button id="menu-btn" class="md:hidden block">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </nav>
+        </div>
+         <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden mt-2 glass-card p-4">
+             <a href="#about" class="block py-2 text-center hover:text-purple-400 transition duration-300">About</a>
+             <a href="#skills" class="block py-2 text-center hover:text-purple-400 transition duration-300">Skills</a>
+             <a href="#projects" class="block py-2 text-center hover:text-purple-400 transition duration-300">Projects</a>
+             <a href="#contact" class="block py-2 text-center hover:text-purple-400 transition duration-300">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 pt-32">
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-[70vh] flex flex-col justify-center items-center text-center">
+            <div class="reveal">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-4 uppercase">
+                    <span class="gradient-text">TUMESH SAHU</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-300">A passionate ,Hustler, addicted</p>
+                <a href="#projects" class="btn-hover bg-purple-700 text-white font-bold py-3 px-8 rounded-xl text-lg inline-block">View My Work</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24">
+            <div class="reveal glass-card p-8 md:p-12">
+                <h2 class="text-4xl font-bold mb-6 text-center gradient-text">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-48 h-48 md:w-60 md:h-60 flex-shrink-0">
+                        <img src="https://pbs.twimg.com/profile_images/1963006770802262016/o2yKTH6H_400x400.jpg" alt="TUMESH" class="rectangular-full w-full h-full object-cover border-4 border-grey-600 shadow-lg">
+                    </div>
+                    <p class="text-lg text-gray-300 leading-relaxed text-center md:text-left">
+                        Hello! I'm TUMESH, A passionate and dedicated Electronics & Telecommunication Engineering B.tech student from Government Engineering College, Raipur. Completed schooling with strong academic foundation and a keen interest in embedded systems and automation.
+
+Successfully completed two vocational trainings: • CSEB – Focused on Power Line Carrier Communication (PLCC) • Airport Authority of India (AAI) – Specialized in Communication, Navigation & Surveillance (CNS) systems
+
+I'm open minded to new technologies.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24">
+             <div class="reveal">
+                <h2 class="text-4xl font-bold mb-12 text-center gradient-text">_</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
+                  
+                  
+                   <!-- Skill Item -->
+                    <div class="flex flex-col items-center p-6 glass-card hover:bg-purple-900/20 transition-all duration-300 transform hover:-translate-y-2">
+                         
+                        <a href="https://codepen.io/TumeshSahu/full/NPGEJjb" target="_blank"> <U><div class=" fixed-width center-block"  >MY WEB</div> </U></a>
+                    </div>
+                  
+                  
+                    <!-- Skill Item -->
+                    <div class="flex flex-col items-center p-6 glass-card hover:bg-purple-900/20 transition-all duration-300 transform hover:-translate-y-2">
+                         
+                        <a href="https://drive.google.com/file/d/18Ic4XgOFZ3A-r6eo_fWAdl09vE41Kq_b/view?usp=drivesdk" target="_blank"> <U><div class=" fixed-width center-block"  >RESUME</div> </U></a>
+                    </div>
+                     <!-- Skill Item -->
+                    <div class="flex flex-col items-center p-6 glass-card hover:bg-purple-900/20 transition-all duration-300 transform hover:-translate-y-2">
+                       
+                                     <a  href="https://drive.google.com/file/d/1HrjHtV3GvQMb3lKY9evG5hwn1FCQ-H9j/view?usp=drivesdk" target="_blank"><U><div class=" fixed-width center-block"  >CERTIFICATE </div></U> </a><A>FROM CSPTCL</A> 
+                    </div>
+                     <!-- Skill Item -->
+                    <div class="flex flex-col items-center p-6 glass-card hover:bg-purple-900/20 transition-all duration-300 transform hover:-translate-y-2">
+                       
+                                      <a  href="https://drive.google.com/file/d/1HqOVepv8Yfy7J-PZN1Jr0LUs0WNHWUI1/view?usp=drivesdk" target="_blank"><U><div class=" fixed-width center-block"  >CERTIFICATE </div></U> </a><A>FROM AAI</A>
+                    </div>
+                     <!-- Skill Item -->
+                    
+                     <!-- Skill Item -->
+                    
+                    
+                
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24">
+            <div class="reveal">
+                <h2 class="text-4xl font-bold mb-12 text-center gradient-text">Featured Projects</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1 -->
+                    <div class="glass-card overflow-hidden group">
+                        <img src="https://pcbwayfile.s3.us-west-2.amazonaws.com/web/23/09/02/1128394802187t.png" alt="Project 1" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold mb-2">SELF BALANCING ROBOT</h3>
+                          <a href="https://drive.google.com/file/d/1bJU7OmF3vxZtIf5vMxJ-qIb70-8MOSmJ/view?usp=drivesdk" target="_blank"><U>read project report</U> </a>
+                          <BR>
+                           <A href="https://drive.google.com/drive/folders/1k292kNqLcp0eKlUDpBSIEQdnchE40cQt" target="_blank"><U>Full project</U> </a>
+                            
+                        </div>
+                    </div>
+                    <!-- Project Card 2 -->
+                    <div class="glass-card overflow-hidden group">
+                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240227185700/abbbbbbbbbbbbbbbbbbbbb.jpg" alt="Project 2" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold mb-2">Age calculator</h3>
+                            <p class="text-gray-400 mb-4">An website,enter your birthday date and it calculate your current age.</p>
+                            <a href="https://codepen.io/TumeshSahu/full/ogXrpOW" class="font-semibold text-purple-400 hover:text-purple-300 transition duration-300">View Details &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Project Card 3 -->
+                    <div class="glass-card overflow-hidden group">
+                        <img src="https://i.etsystatic.com/58033427/r/il/ff7229/6863298116/il_600x600.6863298116_578e.jpg" alt="Project 3" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold mb-2">DIGI BOOK FOR FREIND</h3>
+                            <p class="text-gray-400 mb-4">This for bestfreind where read and remember memories.</p>
+                            <a href="https://codepen.io/TumeshSahu/full/JoYJvMM" class="font-semibold text-purple-400 hover:text-purple-300 transition duration-300">View Details &rarr;</a>
+                        </div>
+                    </div>
+                  
+                  <!-- Project Card 4 -->
+                    <div class="glass-card overflow-hidden group">
+                        <img src="https://www.guidingtech.com/wp-content/uploads//The_Best_Online_Alarm_Clock_Websites-1536x864.jpg" alt="Project 2" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold mb-2">REMAINDER ALARM</h3>
+                            <p class="text-gray-400 mb-4">Enter date and time and it is remainind you..</p>
+                            <a href="https://codepen.io/TumeshSahu/full/myepmqG" class="font-semibold text-purple-400 hover:text-purple-300 transition duration-300">View Details &rarr;</a>
+                        </div>
+                    </div>
+                  
+                  
+                  
+                  <!-- Project Card 5-->
+                    <div class="glass-card overflow-hidden group">
+                        <img src="https://unblast.com/wp-content/uploads/2019/07/Happy-Birthday-UI-UX-Template-3-1600x1200.jpg" alt="Project 2" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold mb-2">BIRTHDAY WISHES FOR FREIND</h3>
+                            <p class="text-gray-400 mb-4">A digital bday wishes and virtual gift for freind...</p>
+                            <a href="https://codepen.io/TumeshSahu/full/RNWxgPd" class="font-semibold text-purple-400 hover:text-purple-300 transition duration-300">View Details &rarr;</a>
+                        </div>
+                    </div>
+                  
+                  
+                  
+                  
+                  
+                </div>
+              
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24">
+           
+              
+              
+              
+              
+                <h2 class="text-4xl font-bold mb-4 text-center gradient-text">Get In Touch</h2>
+          <hr style="border: none; height: 1px; background-color: teal;">
+                <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">I'm currently open to new opportunities and collaborations. Feel free to send me a message, and I'll get back to you as soon as possible!</p>
+                <form action="https://formsubmit.co/worktumesh@gmail.com" method="POST">
+     <input type="text" name="name" required placeholder="Name">
+     <input type="email" name="email" required placeholder="Email">
+    
+  <textarea name="msg" required placeholder="message"></textarea>
+     <button type="submit">Send</button>
+</form>
+              <hr style="border: none; height: 1px; background-color: teal;">
+              
+              <a href="https://www.instagram.com/tumeshsahu_?igsh=eDg2MGRrM2Rra2do" target="_main"><img src="https://img.icons8.com/?size=96&id=Xy10Jcu1L2Su&format=png" height="1" alt="instagram"></a>
+
+
+<a href="https://t.me/Tumesh21s" target="_main"><img src="https://img.icons8.com/?size=96&id=63306&format=png" height="50"></a>
+
+ <a href="https://github.com/tumeshsahu" target="_main"><img src="https://img.icons8.com/?size=96&id=63777&format=png" height="50"></a>
+
+<a href="https://www.linkedin.com/in/tumeshwar-sahu-3a738a257?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_main"><img src="https://img.icons8.com/?size=96&id=13930&format=png" height="50" alt="Linkedin"></a>
+
+
+
+              
+
+    <!-- Footer -->
+    <footer class="text-center py-8 border-t border-gray-800">
+        <p class="text-gray-500">&copy; TUMESH SAHU.</p>
+    </footer>
+
+    <script>
+      
+        // --- Animated Background ---
+        const container = document.getElementById('background-container');
+        const numSquares = 25;
+
+        for (let i = 0; i < numSquares; i++) {
+            const square = document.createElement('div');
+            square.classList.add('square');
+            
+            const size = Math.random() * 100 + 20;
+            square.style.width = `${size}px`;
+            square.style.height = `${size}px`;
+            
+            square.style.left = `${Math.random() * 100}%`;
+            square.style.animationDuration = `${Math.random() * 15 + 10}s`; // 10s to 25s
+            square.style.animationDelay = `${Math.random() * 5}s`;
+            
+            container.appendChild(square);
+        }
+        
+        // --- Scroll Reveal Animation ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                } else {
+                    reveals[i].classList.remove("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Initial check
+        reveal();
+        
+        // --- Mobile Menu Toggle ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // --- Smooth Scrolling for Nav Links ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                // Close mobile menu if open
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+      
+      
+      
+    </script>
+</body>
+</html>
